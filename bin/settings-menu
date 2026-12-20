@@ -3,6 +3,7 @@
 #  Центр настроек (TUI) для Sway
 #  Вызов: $mod+F2 или кнопка "Настройки" в drawer'е waybar
 #  Все инструменты лёгкие, фоновых процессов не плодят
+#  Дорабатывался с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
 # =====================================================
 set -u
 
@@ -125,10 +126,43 @@ clipboard_menu() {
     cliphist list | "${WOFI[@]}" --prompt "Буфер обмена: " | cliphist decode | wl-copy
 }
 
+# ---------- Блокировка экрана (автоблокировка swayidle) ----------
+# Переключатель управляет ТОЛЬКО автоблокировкой: создаёт/удаляет файл-маркер
+# ~/.config/sway/no-idle.conf и перезагружает конфиг sway. Ручная блокировка
+# по хоткею ($mod+Shift+x) работает невзирая на эту настройку.
+lock_menu() {
+    local state sel
+    if [ -e "$HOME/.config/sway/no-idle.conf" ]; then
+        state="выключена"
+    else
+        state="включена"
+    fi
+    sel=$(printf '%s\n%s\n' \
+        "Выключить автоблокировку" \
+        "Включить автоблокировку" \
+        | "${WOFI[@]}" --prompt "Блокировка экрана: сейчас ${state}. ")
+    [ -z "$sel" ] && return 0
+    case "$sel" in
+        "Выключить"*)
+            touch "$HOME/.config/sway/no-idle.conf"
+            swaymsg reload
+            ;;
+        "Включить"*)
+            if ! command -v swayidle >/dev/null 2>&1 || ! command -v swaylock >/dev/null 2>&1; then
+                printf '%s\n' "swaylock/swayidle не установлены — блокировать нечем" \
+                    | "${WOFI[@]}" --prompt "Блокировка экрана: " >/dev/null 2>&1
+                return 0
+            fi
+            rm -f "$HOME/.config/sway/no-idle.conf"
+            swaymsg reload
+            ;;
+    esac
+}
+
 # ---------- Главное меню ----------
 main() {
     local sel
-    sel=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n' \
+    sel=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n' \
         "Монитор — режимы, частота, поворот" \
         "Звук — громкость" \
         "Сеть — nmtui" \
@@ -137,6 +171,7 @@ main() {
         "Скриншот в буфер" \
         "Горячие клавиши" \
         "Буфер обмена" \
+        "Блокировка экрана — автоблокировка" \
         | "${WOFI[@]}" --prompt "Настройки: ")
     case "$sel" in
         "Монитор"*)         monitor_menu ;;
@@ -147,6 +182,7 @@ main() {
         "Скриншот"*)        "$HOME/.config/sway/screenshot.sh" ;;
         "Горячие клавиши"*) hotkeys_menu ;;
         "Буфер обмена"*)    clipboard_menu ;;
+        "Блокировка"*)      lock_menu ;;
     esac
 }
 
