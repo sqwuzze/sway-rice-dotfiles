@@ -12,7 +12,6 @@
             "custom/media",
             "custom/sep-media",
             "custom/battery",
-            "custom/sep-opencode",
             "custom/opencode",
             "custom/sep-opencode-right",
             "pulseaudio",
@@ -43,10 +42,6 @@
             "tooltip": false
         },
         "custom/sep-media": {
-            "format": "|",
-            "tooltip": false
-        },
-        "custom/sep-opencode": {
             "format": "|",
             "tooltip": false
         },

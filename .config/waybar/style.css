@@ -37,11 +37,17 @@ window#waybar {
 #custom-sep-power,
 #custom-sep-media,
 #custom-sep-ws,
-#custom-sep-opencode,
 #custom-sep-opencode-right {
     color: rgba(255, 255, 255, 0.3);
     padding: 0 10px;
     font-size: 14px;
+}
+
+/* разделители вокруг «▣» ближе, чем остальные: на десктопе между медиа
+   и кнопкой батареи нет, щель не должна быть широкой */
+#custom-sep-media,
+#custom-sep-opencode-right {
+    padding: 0 6px;
 }
 
 #custom-arrow-top,
@@ -95,6 +101,7 @@ window#waybar {
 
 #custom-opencode {
     font-weight: 700;
+    padding: 0 6px;
 }
 
 #custom-opencode.loaded {
