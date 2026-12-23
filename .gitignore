@@ -10,3 +10,7 @@ dist/
 # маркер отключения автоблокировки экрана (создаёт/удаляет переключатель
 # в bin/settings-menu) — машинно-локальный файл, в git не нужен
 .config/sway/no-idle.conf
+# личный загрузчик opencode через unsloth: внутри конкретная модель и путь
+# к локальному ключу — машинно-личное, в git не нужен (ставится через
+# install.sh: пакет opencode из extra)
+.config/sway/opencode-launch.sh

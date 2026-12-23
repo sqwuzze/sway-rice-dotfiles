@@ -279,6 +279,10 @@ bindsym Print exec ~/.config/sway/screenshot.sh
 # Буфер обмена: $mod+Shift+V (открыть историю)
 bindsym --to-code $mod+Shift+v exec $HOME/.config/sway/clipboard.sh
 
+# OpenCode через unsloth: грузим модель в inference-сервер и запускаем opencode
+# в терминале (unsloth start отрисовывает TUI в текущем терминале, поэтому foot)
+bindsym --to-code $mod+o exec foot -e $HOME/.config/sway/opencode-launch.sh
+
 # Локальные переопределения этой машины (имя выхода, режим, частота, поворот —
 # см. комментарий «Мониторы — автоматически» выше). Файла может не быть: sway
 # молча игнорирует отсутствующий include (проверено sway -C). Файл в .gitignore,

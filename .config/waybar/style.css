@@ -79,13 +79,15 @@ window#waybar {
 }
 
 #custom-vesktop,
-#custom-files {
+#custom-files,
+#custom-opencode {
     color: #cccccc;
-    padding: 0 12px;
+    padding: 0 8px;
 }
 
 #custom-vesktop:hover,
-#custom-files:hover {
+#custom-files:hover,
+#custom-opencode:hover {
     color: #ffffff;
 }
 

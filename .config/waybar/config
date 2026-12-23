@@ -136,6 +136,7 @@
             "custom/separator-right",
             "custom/vesktop",
             "custom/files",
+            "custom/opencode",
             "custom/sep-ws",
             "sway/workspaces"
         ],
@@ -164,6 +165,11 @@
             "format": "▤",
             "tooltip-format": "Проводник (Nautilus)",
             "on-click": "nautilus"
+        },
+        "custom/opencode": {
+            "format": "▣",
+            "tooltip-format": "OpenCode",
+            "on-click": "foot -e $HOME/.config/sway/opencode-launch.sh"
         }
     },
     {

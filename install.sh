@@ -129,6 +129,22 @@ if command -v waybar >/dev/null 2>&1; then
     fi
 fi
 
+# ------------------------------------------------------------- opencode v2 ---
+# Кнопка «OpenCode» на верхней панели и хоткей $mod+o запускают opencode
+# (через unsloth start opencode). В extra Arch opencode уже второй мажорной
+# версии; ставим его, если он отсутствует или версия старее второй —
+# идемпотентно, повторный запуск ничего не трогает.
+OC_VER="$(opencode --version 2>/dev/null || true)"
+case "$OC_VER" in
+    opencode\ v[2-9]*) ;;  # уже второй мажора — не трогаем
+    *)
+        echo "==> Ставлю opencode v2..."
+        sudo pacman -S --needed -- opencode || echo \
+            "!! pacman не поставил opencode. Альтернативы: официальный установщик" \
+            "curl -fsSL https://opencode.ai/v2/install | bash или npm i -g @opencode/cli@latest"
+        ;;
+esac
+
 # --------------------------------------------- sway + проприетарный NVIDIA ---
 # sway 1.12+ ругается на проприетарный драйвер NVIDIA (nvidia-drm) ошибкой
 # «Proprietary GPU drivers are not supported by sway». Сам compositor на
