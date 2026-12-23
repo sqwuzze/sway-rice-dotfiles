@@ -53,7 +53,7 @@
             "exec": "$HOME/.config/waybar/media.sh",
             "format": "{}",
             "interval": 3,
-            "tooltip": true,
+            "tooltip": false,
             "on-click": "$HOME/.config/waybar/media.sh playpause",
             "on-scroll-up": "$HOME/.config/waybar/media.sh next",
             "on-scroll-down": "$HOME/.config/waybar/media.sh prev",
@@ -77,7 +77,7 @@
             "exec": "$HOME/.config/waybar/battery.sh",
             "exec-if": "ls /sys/class/power_supply/BAT* >/dev/null 2>&1",
             "interval": 10,
-            "tooltip": true
+            "tooltip": false
         },
         "sway/window": {
             "max-length": 48
@@ -104,12 +104,11 @@
                 "2": [],
                 "3": []
             },
-            "tooltip-format": "{name}",
             "on-click": "activate"
         },
         "custom/arrow-top": {
             "format": "⏻",
-            "tooltip": "Меню питания"
+            "tooltip": false
         },
         "custom/sep-drawer": {
             "format": "|",
@@ -163,12 +162,12 @@
         },
         "custom/vesktop": {
             "format": "◈",
-            "tooltip-format": "Vesktop",
+            "tooltip": false,
             "on-click": "vesktop"
         },
         "custom/files": {
             "format": "▤",
-            "tooltip-format": "Проводник (Nautilus)",
+            "tooltip": false,
             "on-click": "nautilus"
         },
         "custom/opencode": {
@@ -208,7 +207,6 @@
         "wlr/taskbar": {
             "format": "{icon}",
             "icon-size": 24,
-            "tooltip-format": "{title}",
             "on-click": "activate",
             "on-click-middle": "close"
         },
@@ -254,7 +252,7 @@
         },
         "custom/arrow": {
             "format": "◀",
-            "tooltip": "Системный трей"
+            "tooltip": false
         },
         "tray": {
             "icon-size": 20,
