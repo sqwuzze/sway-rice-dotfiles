@@ -11,7 +11,7 @@ bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
 MPRIS = "org.mpris.MediaPlayer2."
 PATH = "/org/mpris/MediaPlayer2"
 IFACE = "org.mpris.MediaPlayer2.Player"
-PLAY, PAUSE = "", ""   # Nerd Font: play / pause
+PLAY, PAUSE = "\uf04b", "\uf04c"   # Nerd Font: play / pause (nf-fa-play / nf-fa-pause)
 
 def call(dest, path, iface, method, params=None, ret=None):
     return bus.call_sync(dest, path, iface, method, params, ret,
@@ -73,4 +73,5 @@ def main():
     icon = PLAY if st == "Playing" else PAUSE
     emit(f"{icon} {tip}", "playing" if st == "Playing" else "paused", tip)
 
-main()
+if __name__ == "__main__":
+    main()
