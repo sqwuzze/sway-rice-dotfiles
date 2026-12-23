@@ -270,12 +270,22 @@ greetd и т.п.), в эту инструкцию не входит.
   Проверить: запустите `waybar` в терминале и прочитайте ошибку. Варианты:
     1. поставить свежий waybar (собрать из исходников или взять более
        новый дистрибутив);
-    2. упростить конфиги: в `~/.config/waybar/config` убрать
-       `"group/power-drawer"` из `modules-right` верхней панели и добавить
-       его модули напрямую: `"custom/settings"`, `"custom/shutdown"`,
-       `"custom/reboot"`, `"custom/logout"`; для нижней панели убрать
-       `"group/tray-drawer"` и добавить `"tray"`. Описания этих модулей уже
-       есть в том же файле — добавить нужно только упоминания в списках.
+    2. запустить обходной путь из репозитория — `./scripts/waybar-legacy.sh`
+       (нужны только bash и python3). Скрипт разворачивает drawer-группы в
+       обычные списки модулей, пишет упрощённый конфиг в
+       `~/.config/waybar/config.legacy` (оригинальный конфиг не трогает) и
+       идемпотентно дописывает в `~/.config/sway/config.local` перебивку
+       запуска — sway стартует со старым waybar на упрощённом конфиге.
+       Тот же скрипт `install.sh` на Arch/CachyOS запускает сам, если
+       waybar старше 0.15. Откат (после обновления waybar до 0.15+): убери
+       строки с `config.legacy` из `~/.config/sway/config.local` и удали
+       `~/.config/waybar/config.legacy`;
+    3. вручную: в `~/.config/waybar/config` убрать `"group/power-drawer"`
+       из `modules-right` верхней панели и добавить его модули напрямую:
+       `"custom/settings"`, `"custom/shutdown"`, `"custom/reboot"`,
+       `"custom/logout"`; для нижней панели убрать `"group/tray-drawer"`
+       и добавить `"tray"`. Описания этих модулей уже есть в том же файле —
+       добавить нужно только упоминания в списках.
 - **отсутствующие пакеты** на старых системах (`cliphist`, `wdisplays`,
   `fuzzel` в старых Debian/Ubuntu и т.п.) — `apt search`/`dnf search`; без
   них рабочий стол работает, отдельные горячие клавиши молчат.

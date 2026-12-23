@@ -17,3 +17,6 @@ dist/
 # скрипт состояния/выгрузки для кнопки «▣» на waybar: ключ читает из локального
 # файла, модель — из API сервера; unsloth-специфичное, в git не нужно
 .config/waybar/model.sh
+# упрощённый конфиг waybar для версий < 0.15 (без drawer-групп): генерируется
+# scripts/waybar-legacy.sh на живой машине, в git не нужен
+.config/waybar/config.legacy

@@ -48,6 +48,7 @@ echo "==> Собираю $INSTALLER"
 #
 # Запуск:            bash dotfiles-installer.sh
 # Только распаковка: bash dotfiles-installer.sh --extract-only
+# Остальные аргументы (например --with-discord) пробрасываются в install.sh.
 #
 # Архив репозитория приложен ниже строки __DOTFILES_PAYLOAD__ (base64, gzip).
 # Файл не редактировать — правка сломает полезную нагрузку.
@@ -73,7 +74,7 @@ fi
 
 echo "==> Запускаю install.sh"
 cd "$TARGET"
-exec ./install.sh
+exec ./install.sh "$@"
 __DOTFILES_PAYLOAD__
 HEADER
     git -C "$REPO" archive --format=tar.gz "refs/tags/$VERSION" | base64

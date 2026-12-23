@@ -42,16 +42,30 @@ cd ~/dotfiles && ./install.sh
 
 Что делает `install.sh`:
 
-1. ставит пакеты через `pacman` (sway, waybar, mako, wofi, foot, wl-clipboard,
-   cliphist, grim/slurp, PipeWire, NetworkManager, порталы, шрифты и т.д.);
+1. ставит пакеты через `pacman` (sway, waybar, mako, wofi, foot, swaybg,
+   wl-clipboard, cliphist, grim/slurp, PipeWire, NetworkManager, порталы,
+   шрифты, fisher, fastfetch и т.д.);
 2. бэкапит существующие `~/.config/<имя>` в `*.bak-<дата>` и ставит симлинки
    на файлы из репозитория;
-3. копирует fish-конфиг (промпт + fastfetch) в `~/.config/fish` пофайлово;
+3. копирует fish-конфиг (промпт + fastfetch) в `~/.config/fish` пофайлово и
+   обновляет fisher-плагины (`nvm.fish` из `fish_plugins`; при офлайне
+   аккуратно предупреждает и восстанавливает `fish_plugins`);
 4. линкует `bin/settings-menu` в `~/.local/bin` и шрифт Selawik в
    `~/.local/share/fonts`;
-5. включает `NetworkManager`, `bluetooth` и пользовательские юниты PipeWire;
+5. включает `NetworkManager`, `bluetooth` и пользовательские юниты PipeWire
+   (на не-systemd системах печатает точные команды под runit/openrc/s6);
 6. если нет `~/.config/waybar/model.sh` (локальный скрипт кнопки «▣»),
-   ставит заглушку — модуль не падает (см. сноску в «Горячих клавишах»).
+   ставит заглушку — модуль не падает (см. сноску в «Горячих клавишах»);
+7. если waybar старше 0.15 — автоматически разворачивает drawer-группы панелей
+   в обычные модули (`scripts/waybar-legacy.sh`), чтобы панели запускались;
+8. ставит opencode v2 (если отсутствует или старее), Vesktop (pacman →
+   paru/yay → flatpak) и фикс sway для проприетарного NVIDIA (только если
+   карта NVIDIA есть);
+9. в конце проверяет конфиг sway (`sway -C`) и печатает дальнейшие шаги.
+
+Полезные флаги: `--with-discord` (поставить и Discord — см. таблицу ниже),
+`--extract-only` (у инсталлятора одной командой — только распаковать и
+показать содержимое без установки).
 
 После установки: перезайти в сессию (или запустить `sway` из tty).
 
@@ -60,13 +74,11 @@ cd ~/dotfiles && ./install.sh
 **[Установка на другие дистрибутивы](#установка-на-другие-дистрибутивы)**
 (и помни про дисклеймер «Прочитай перед установкой»).
 
-Не ставится автоматически (вручную, по вкусу):
-
-| Приложение | Как |
+| Приложение | Как ставится |
 |---|---|
-| Vesktop | `paru -S vesktop-bin` или `flatpak install flathub dev.vencord.Vesktop` |
-| Discord  | `paru -S discord` или flatpak |
-| OBS, Steam, остальное | по вкусу |
+| Vesktop | автоматически: `install.sh` пробует pacman, потом paru/yay (`vesktop-bin`), потом flatpak |
+| Discord  | только по флагу `./install.sh --with-discord` (тяжёлый); иначе вручную: `paru -S discord` или `flatpak install flathub com.discordapp.Discord` |
+| OBS, Steam, остальное | по вкусу (вручную) |
 
 Кнопки в waybar вызывают `vesktop` и `nautilus` — без них кнопка просто
 ничего не сделает (не ошибка).
@@ -88,8 +100,12 @@ NVIDIA и первый запуск из tty — в файле
 
 Главный подводный камень: в конфигах используются drawer-группы — нужен
 **waybar 0.15+**. На старых дистрибутивах (например, в Ubuntu 24.04 —
-waybar 0.9.24) панель может не запуститься; в инструкции описан обходной
-путь.
+waybar 0.9.24) панель может не запуститься. `install.sh` на Arch/CachyOS
+сам определяет старый waybar и автоматически применяет обходной путь
+(`scripts/waybar-legacy.sh`: разворачивает drawer-группы в обычные списки
+модулей и перебивает запуск упрощённым конфигом). На других дистрибутивах
+тот же скрипт можно запустить вручную (нужны только bash и python3) —
+см. **[docs/install-other-distros.md](docs/install-other-distros.md)**.
 
 ---
 
