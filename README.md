@@ -9,6 +9,86 @@ fuzzel, шрифты, скрипты и установщик.
 
 средние потребление памяти в простое: ram 1.1 | vram 0.1
 
+> **⚠️ Коротко, прежде чем ставить:** это вайбкод (конфиги собраны с помощью
+> ИИ), `install.sh` — только для Arch/CachyOS, никаких гарантий.
+> Полностью — в разделе «Прочитай перед установкой» ниже.
+
+---
+
+## 🚀 Установка
+
+**Способ 1 — одной командой (без git):** скопируйте и запустите
+
+```bash
+curl -fsSL -o dotfiles-installer.sh https://github.com/sqwuzze/sway-rice-dotfiles/releases/latest/download/dotfiles-installer.sh && bash dotfiles-installer.sh
+```
+
+Инсталлятор сам скачает-распакует репозиторий в `~/.local/share/dotfiles`
+(**эту папку не удалять** — на неё симлинки конфиги) и запустит `install.sh`.
+Файл инсталлятора также лежит в [последнем релизе](https://github.com/sqwuzze/sway-rice-dotfiles/releases/latest)
+(кнопка *Assets*) — можно скачать его вручную и запустить `bash dotfiles-installer.sh`.
+Только посмотреть содержимое без установки: `bash dotfiles-installer.sh --extract-only`.
+
+**Способ 2 — git:**
+
+```bash
+git clone https://github.com/sqwuzze/sway-rice-dotfiles ~/dotfiles
+cd ~/dotfiles && ./install.sh
+```
+
+**Способ 3 — архив релиза:** скачайте `dotfiles-<версия>.tar.gz` из
+[релизов](https://github.com/sqwuzze/sway-rice-dotfiles/releases), распакуйте и
+запустите `./install.sh` в получившейся папке.
+
+Что делает `install.sh`:
+
+1. ставит пакеты через `pacman` (sway, waybar, mako, wofi, foot, wl-clipboard,
+   cliphist, grim/slurp, PipeWire, NetworkManager, порталы, шрифты и т.д.);
+2. бэкапит существующие `~/.config/<имя>` в `*.bak-<дата>` и ставит симлинки
+   на файлы из репозитория;
+3. копирует fish-конфиг (промпт + fastfetch) в `~/.config/fish` пофайлово;
+4. линкует `bin/settings-menu` в `~/.local/bin` и шрифт Selawik в
+   `~/.local/share/fonts`;
+5. включает `NetworkManager`, `bluetooth` и пользовательские юниты PipeWire.
+
+После установки: перезайти в сессию (или запустить `sway` из tty).
+
+**Важно:** установщик рассчитан на Arch/CachyOS (`pacman`). На других
+дистрибутивах он не подойдёт — см. раздел
+**[Установка на другие дистрибутивы](#установка-на-другие-дистрибутивы)**
+(и помни про дисклеймер «Прочитай перед установкой»).
+
+Не ставится автоматически (вручную, по вкусу):
+
+| Приложение | Как |
+|---|---|
+| Vesktop | `paru -S vesktop-bin` или `flatpak install flathub dev.vencord.Vesktop` |
+| Discord  | `paru -S discord` или flatpak |
+| OBS, Steam, остальное | по вкусу |
+
+Кнопки в waybar вызывают `vesktop` и `nautilus` — без них кнопка просто
+ничего не сделает (не ошибка).
+
+---
+
+## Установка на другие дистрибутивы
+
+`install.sh` работает **только на Arch/CachyOS**: он проверяет наличие
+`pacman` и выходит с ошибкой, если того нет. На других дистрибутивах
+порядок тот же, но вручную: **пакеты → шрифт → конфиги → сервисы →
+первый запуск**.
+
+**Полная инструкция для новичков** — готовый команды-блоки для
+Ubuntu/Debian, Fedora, openSUSE (и остальных), установка Nerd Font, фикс
+NVIDIA и первый запуск из tty — в файле
+**[docs/install-other-distros.md](docs/install-other-distros.md)**.
+**Ничего из этого не тестировалось** (см. «Прочитай перед установкой»).
+
+Главный подводный камень: в конфигах используются drawer-группы — нужен
+**waybar 0.15+**. На старых дистрибутивах (например, в Ubuntu 24.04 —
+waybar 0.9.24) панель может не запуститься; в инструкции описан обходной
+путь.
+
 ---
 
 ## ⚠️ Прочитай перед установкой
@@ -59,6 +139,32 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 
 ---
 
+## ⌨️ Горячие клавиши
+
+**$mod** — клавиша Super/Win. Полная таблица (включая клики мыши по панелям
+и спецклавиши) — **[docs/keybindings.md](docs/keybindings.md)**.
+
+| Клавиши | Действие |
+|---|---|
+| `$mod+Return` | Терминал (foot) |
+| `$mod+d` | Лаунчер программ (wofi) |
+| `$mod+F2` | Центр настроек (монитор, громкость и т.д.) |
+| `$mod+Shift+x` | Заблокировать экран (swaylock) |
+| `$mod+Shift+c` / `$mod+Shift+e` | Перечитать конфиг / выход из sway |
+| `$mod+1`…`$mod+0` | Воркспейсы 1–10 (с `Shift` — перенести окно) |
+| `$mod+h/j/k/l` | Фокус (с `Shift` — переместить окно) |
+| `$mod+f` / `$mod+Shift+space` | Полноэкранный режим / плавающий режим |
+| `$mod+o`* | Загрузить модель и запустить OpenCode* |
+| `Print` | Скриншот в буфер обмена |
+| `$mod+Shift+v` | История буфера обмена |
+| `$mod+r` | Режим изменения размера |
+
+\* `$mod+o` и кнопка «▣» на панели используют локальный скрипт `model.sh`
+(Unsloth API, ключ и параметры модели): в репозиторий он не входит — без него
+хоткей и кнопка просто сработают вхолостую.
+
+---
+
 ## Что внутри
 
 | Путь | Что это |
@@ -67,7 +173,7 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 | `.config/sway/screenshot.sh`, `clipboard.sh` | скриншот всего экрана в буфер обмена (grim + wl-copy) и история буфера (wofi-dmenu + cliphist) |
 | `.config/sway/idle.sh` | блокировка экрана и сон: swayidle (блокировка через 5 мин, мониторы гаснут через 10 мин); отключается файлом `~/.config/sway/no-idle.conf` |
 | `.config/sway/wallpaper.png` | обои (ставятся через `output * bg`) |
-| `.config/waybar/config`, `style.css` | две панели: верхняя (часы, раскладка, воркспейсы, медиа, батарея*, громкость, заголовок окна по центру, кнопка питания в drawer) и нижняя (тасклист, RAM/VRAM, трей в drawer). *Модуль батареи на десктопе скрывается (`exec-if`) |
+| `.config/waybar/config`, `style.css` | две панели: верхняя (часы, раскладка, воркспейсы, медиа, батарея*, громкость, кнопка «▣» OpenCode — статус локальной модели через API, заголовок окна по центру, кнопка питания в drawer) и нижняя (тасклист, RAM/VRAM, трей в drawer). *Модуль батареи на десктопе скрывается (`exec-if`). Скрипт кнопки «▣» (`model.sh`) — локальный, в репозиторий не входит |
 | `.config/waybar/media.sh` | индикатор медиа через MPRIS (D-Bus, python Gio) — playerctl не нужен |
 | `.config/waybar/battery.sh` | модуль батареи для waybar (JSON: заряд, статус, класс цвета) |
 | `.config/waybar/ram.sh`, `vram.sh`, `spinner.sh` | модули RAM, VRAM (через `nvidia-smi`) и спиннер нижней панели |
@@ -85,106 +191,9 @@ README и `docs/install-other-distros.md` — базовый ориентир д
 | `docs/install-other-distros.md` | инструкция для новичков: установка на дистрибутивы кроме Arch/CachyOS (Ubuntu/Debian, Fedora, openSUSE) — пакеты, шрифт, конфиги, сервисы, NVIDIA, первый запуск |
 | `docs/keybindings.md` | полная таблица горячих клавиш: sway, спецклавиши, клики мыши по панелям waybar, блокировка экрана |
 | `docs/images/desktop.png` | скриншот рабочего стола для этого README |
-| `install.sh` | установщик (см. ниже) |
+| `install.sh` | установщик (см. выше) |
 | `scripts/fix-sway-nvidia.sh` | маленький фикс: добавляет `SWAY_UNSUPPORTED_GPU=true` в `/etc/environment`, чтобы sway 1.12+ не показывал ошибку про проприетарный драйвер NVIDIA; запускается отдельно, идемпотентен |
 | `scripts/make-release.sh` | сборка артефактов релиза из тега: `dotfiles-<версия>.tar.gz` + само-распаковывающийся `dotfiles-installer.sh` |
-
----
-
-## ⌨️ Горячие клавиши
-
-**$mod** — клавиша Super/Win. Полная таблица (включая клики мыши по панелям
-и спецклавиши) — **[docs/keybindings.md](docs/keybindings.md)**.
-
-| Клавиши | Действие |
-|---|---|
-| `$mod+Return` | Терминал (foot) |
-| `$mod+d` | Лаунчер программ (wofi) |
-| `$mod+F2` | Центр настроек (монитор, громкость и т.д.) |
-| `$mod+Shift+x` | Заблокировать экран (swaylock) |
-| `$mod+Shift+c` / `$mod+Shift+e` | Перечитать конфиг / выход из sway |
-| `$mod+1`…`$mod+0` | Воркспейсы 1–10 (с `Shift` — перенести окно) |
-| `$mod+h/j/k/l` | Фокус (с `Shift` — переместить окно) |
-| `$mod+f` / `$mod+Shift+space` | Полноэкранный режим / плавающий режим |
-| `Print` | Скриншот в буфер обмена |
-| `$mod+Shift+v` | История буфера обмена |
-| `$mod+r` | Режим изменения размера |
-
----
-
-## Установка
-
-**Способ 1 — одной командой (без git):** скопируйте и запустите
-
-```bash
-curl -fsSL -o dotfiles-installer.sh https://github.com/sqwuzze/sway-rice-dotfiles/releases/latest/download/dotfiles-installer.sh && bash dotfiles-installer.sh
-```
-
-Инсталлятор сам скачает-распакует репозиторий в `~/.local/share/dotfiles`
-(**эту папку не удалять** — на неё симлинки конфиги) и запустит `install.sh`.
-Файл инсталлятора также лежит в [последнем релизе](https://github.com/sqwuzze/sway-rice-dotfiles/releases/latest)
-(кнопка *Assets*) — можно скачать его вручную и запустить `bash dotfiles-installer.sh`.
-Только посмотреть содержимое без установки: `bash dotfiles-installer.sh --extract-only`.
-
-**Способ 2 — git:**
-
-```bash
-git clone https://github.com/sqwuzze/sway-rice-dotfiles ~/dotfiles
-cd ~/dotfiles && ./install.sh
-```
-
-**Способ 3 — архив релиза:** скачайте `dotfiles-<версия>.tar.gz` из
-[релизов](https://github.com/sqwuzze/sway-rice-dotfiles/releases), распакуйте и
-запустите `./install.sh` в получившейся папке.
-
-Что делает `install.sh`:
-
-1. ставит пакеты через `pacman` (sway, waybar, mako, wofi, foot, wl-clipboard,
-   cliphist, grim/slurp, PipeWire, NetworkManager, порталы, шрифты и т.д.);
-2. бэкапит существующие `~/.config/<имя>` в `*.bak-<дата>` и ставит симлинки
-   на файлы из репозитория;
-3. копирует fish-конфиг (промпт + fastfetch) в `~/.config/fish` пофайлово;
-4. линкует `bin/settings-menu` в `~/.local/bin` и шрифт Selawik в
-   `~/.local/share/fonts`;
-5. включает `NetworkManager`, `bluetooth` и пользовательские юниты PipeWire.
-
-После установки: перезайти в сессию (или запустить `sway` из tty).
-
-**Важно:** установщик рассчитан на Arch/CachyOS (`pacman`). На других
-дистрибутивах он не подойдёт — см. раздел
-**[Установка на другие дистрибутивы](#установка-на-другие-дистрибутивы)**
-(и помни про дисклеймер вверху).
-
-Не ставится автоматически (вручную, по вкусу):
-
-| Приложение | Как |
-|---|---|
-| Vesktop | `paru -S vesktop-bin` или `flatpak install flathub dev.vencord.Vesktop` |
-| Discord  | `paru -S discord` или flatpak |
-| OBS, Steam, остальное | по вкусу |
-
-Кнопки в waybar вызывают `vesktop` и `nautilus` — без них кнопка просто
-ничего не сделает (не ошибка).
-
----
-
-## Установка на другие дистрибутивы
-
-`install.sh` работает **только на Arch/CachyOS**: он проверяет наличие
-`pacman` и выходит с ошибкой, если того нет. На других дистрибутивах
-порядок тот же, но вручную: **пакеты → шрифт → конфиги → сервисы →
-первый запуск**.
-
-**Полная инструкция для новичков** — готовый команды-блоки для
-Ubuntu/Debian, Fedora, openSUSE (и остальных), установка Nerd Font, фикс
-NVIDIA и первый запуск из tty — в файле
-**[docs/install-other-distros.md](docs/install-other-distros.md)**.
-**Ничего из этого не тестировалось** (см. дисклеймер вверху).
-
-Главный подводный камень: в конфигах используются drawer-группы — нужен
-**waybar 0.15+**. На старых дистрибутивах (например, в Ubuntu 24.04 —
-waybar 0.9.24) панель может не запуститься; в инструкции описан обходной
-путь.
 
 ---
 
@@ -279,6 +288,7 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
 | промпт сломался после обновления | снова запустить `./install.sh` — fish-файлы копируются пофайлово |
 | поворот/частота монитора не применились | проверить `wlr-randr` (имя выхода и текущий режим); постоянные настройки — в `~/.config/sway/config.local` (см. «Кастомизация»), живые — `$mod+F2` → «Монитор» |
 | кнопки Vesktop/Проводник молчат | это нормально без `vesktop`/`nautilus` — см. «Установка» |
+| кнопка «▣» / `$mod+o` не работают | это нормально без локального `model.sh` — скрипт с ключом API в репозиторий не входит (см. сноску в «Горячих клавишах») |
 
 ---
 
@@ -292,7 +302,7 @@ sway -C -c ~/.config/sway/config; echo "exit: $?"   # 0 = конфиг вали�
   и подробная инструкция
   [docs/install-other-distros.md](docs/install-other-distros.md).
 
-Другие дистрибутивы и железо **не тестировались**. См. дисклеймер вверху.
+Другие дистрибутивы и железо **не тестировались**. См. «Прочитай перед установкой».
 
 ---
 
