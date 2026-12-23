@@ -75,6 +75,16 @@ for cfg in sway waybar mako wofi fuzzel fontconfig; do
     link_config "$cfg"
 done
 
+# ------------------------------------------- кнопка «▣» (model.sh) -----------
+# Конфиг waybar и хоткей $mod+o вызывают ~/.config/waybar/model.sh — локальный
+# скрипт с ключом API (в git не входит). Если его нет, ставим заглушку,
+# чтобы модуль не падал: кнопка покажет «не настроен» и объяснится по клику.
+if [ ! -e "$HOME/.config/waybar/model.sh" ]; then
+    install -Dm755 "$REPO/.config/waybar/model.sh.stub" \
+        "$HOME/.config/waybar/model.sh"
+    echo "==> ~/.config/waybar/model.sh: заглушка (настоящий скрипт не найден)"
+fi
+
 # ------------------------------------------------------------------ fish ----
 # fish-конфиг (зелёный промпт CachyOS + fastfetch) копируется пофайлово:
 # в ~/.config/fish живут плагины fisher/nvm и история шелла, поэтому

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# model.sh.stub — заглушка кнопки «▣» (статус модели OpenCode) для waybar.
+#
+# Конфиг waybar и хоткей sway $mod+o вызывают ~/.config/waybar/model.sh —
+# локальный скрипт с ключом Unsloth API и параметрами загрузки модели;
+# в репозиторий он не входит (машинно-личное, см. .gitignore). Если
+# настоящего скрипта нет, install.sh копирует сюда эту заглушку: кнопка
+# не падает, а показывает «не настроен» и объясняется по клику.
+#
+# Чтобы кнопка заработала по-настоящему — положите свой model.sh рядом
+# (команды: status / start / unload; status печатает JSON вида
+# {"text":"▣","class":"loaded|idle","tooltip":"..."}).
+#
+# Написано с помощью Claude Code (модель: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M)
+set -euo pipefail
+
+STATUS='{"text":"▣","class":"idle","tooltip":"model.sh не настроен — см. README"}'
+
+case "${1:-status}" in
+    status | "")
+        echo "$STATUS"
+        ;;
+    start | unload)
+        notify-send "OpenCode" \
+            "model.sh не настроен: локальный скрипт с ключом API — см. README" \
+            2>/dev/null || true
+        ;;
+    *)
+        echo "$STATUS"
+        ;;
+esac

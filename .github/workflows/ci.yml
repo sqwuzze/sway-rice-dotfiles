@@ -44,7 +44,8 @@ jobs:
             .config/sway/screenshot.sh \
             .config/waybar/ram.sh \
             .config/waybar/spinner.sh \
-            .config/waybar/vram.sh
+            .config/waybar/vram.sh \
+            .config/waybar/model.sh.stub
 
       - name: fish -n — синтаксис fish-конфигов
         run: |
