@@ -31,7 +31,8 @@ def prop(name, key):
     try:
         res = call(name, PATH, "org.freedesktop.DBus.Properties", "Get",
                    GLib.Variant("(ss)", (IFACE, key)), GLib.VariantType("(v)"))
-        return res.unpack()[0].unpack()
+        # в этой сборке PyGObject unpack() уже разворачивает вложенный Variant
+        return res.unpack()[0]
     except GLib.Error:
         return None
 
