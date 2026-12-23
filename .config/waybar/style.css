@@ -91,6 +91,14 @@ window#waybar {
     color: #ffffff;
 }
 
+#custom-opencode.loaded {
+    color: #ffffff;
+}
+
+#custom-opencode.idle {
+    color: rgba(255, 255, 255, 0.35);
+}
+
 #custom-spinner {
     color: rgba(255, 255, 255, 0.5);
     padding: 0 12px;

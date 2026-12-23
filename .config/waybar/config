@@ -13,6 +13,7 @@
             "custom/sep-media",
             "custom/battery",
             "pulseaudio",
+            "custom/opencode",
             "custom/sep-power",
             "group/power-drawer"
         ],
@@ -136,7 +137,6 @@
             "custom/separator-right",
             "custom/vesktop",
             "custom/files",
-            "custom/opencode",
             "custom/sep-ws",
             "sway/workspaces"
         ],
@@ -167,9 +167,12 @@
             "on-click": "nautilus"
         },
         "custom/opencode": {
-            "format": "▣",
-            "tooltip-format": "OpenCode",
-            "on-click": "foot -e $HOME/.config/sway/opencode-launch.sh"
+            "exec": "$HOME/.config/waybar/model.sh status",
+            "interval": 5,
+            "return-type": "json",
+            "tooltip": true,
+            "on-click": "$HOME/.config/waybar/model.sh start",
+            "on-click-right": "$HOME/.config/waybar/model.sh unload"
         }
     },
     {

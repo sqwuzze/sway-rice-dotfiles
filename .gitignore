@@ -14,3 +14,6 @@ dist/
 # к локальному ключу — машинно-личное, в git не нужен (ставится через
 # install.sh: пакет opencode из extra)
 .config/sway/opencode-launch.sh
+# скрипт состояния/выгрузки для кнопки «▣» на waybar: ключ читает из локального
+# файла, модель — из API сервера; unsloth-специфичное, в git не нужно
+.config/waybar/model.sh
