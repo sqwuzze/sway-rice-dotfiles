@@ -112,6 +112,16 @@ window#waybar {
     color: rgba(255, 255, 255, 0.35);
 }
 
+/* анимации кнопки «▣» (opencode-button.sh): янтарный — идёт загрузка
+   (та же семантика, что charging/paused), приглушённо-красный — выгрузка */
+#custom-opencode.loading {
+    color: #ffcc66;
+}
+
+#custom-opencode.unloading {
+    color: #a5525e;
+}
+
 #custom-spinner {
     color: rgba(255, 255, 255, 0.5);
     padding: 0 12px;

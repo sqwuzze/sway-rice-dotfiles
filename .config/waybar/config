@@ -171,12 +171,12 @@
             "on-click": "nautilus"
         },
         "custom/opencode": {
-            "exec": "$HOME/.config/waybar/model.sh status",
-            "interval": 5,
+            "exec": "$HOME/.config/waybar/opencode-button.sh status",
+            "restart-interval": 1,
             "return-type": "json",
             "tooltip": true,
-            "on-click": "$HOME/.config/waybar/model.sh start",
-            "on-click-right": "$HOME/.config/waybar/model.sh unload"
+            "on-click": "$HOME/.config/waybar/opencode-button.sh start",
+            "on-click-right": "$HOME/.config/waybar/opencode-button.sh unload"
         }
     },
     {

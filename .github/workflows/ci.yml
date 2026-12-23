@@ -46,6 +46,7 @@ jobs:
             .config/sway/screenshot.sh \
             .config/waybar/ram.sh \
             .config/waybar/spinner.sh \
+            .config/waybar/opencode-button.sh \
             .config/waybar/vram.sh \
             .config/waybar/model.sh.stub
 

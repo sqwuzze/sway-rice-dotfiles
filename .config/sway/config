@@ -279,10 +279,12 @@ bindsym Print exec ~/.config/sway/screenshot.sh
 # Буфер обмена: $mod+Shift+V (открыть историю)
 bindsym --to-code $mod+Shift+v exec $HOME/.config/sway/clipboard.sh
 
-# OpenCode через unsloth: model.sh start грузит модель, если она не загружена,
-# и запускает opencode в терминале (unsloth start отрисовывает TUI в текущем
-# терминале, поэтому внутри foot). Тот же путь, что и ЛКМ по кнопке «▣» справа
-bindsym --to-code $mod+o exec $HOME/.config/waybar/model.sh start
+# OpenCode через unsloth: opencode-button.sh (обёртка кнопки «▣») грузит
+# модель, если она не загружена, и запускает opencode в терминале (unsloth
+# start отрисовывает TUI в текущем терминале, поэтому внутри foot). Тот же
+# путь, что и ЛКМ по кнопке «▣» справа — пока модель грузится, кнопка
+# анимируется
+bindsym --to-code $mod+o exec $HOME/.config/waybar/opencode-button.sh start
 
 # Локальные переопределения этой машины (имя выхода, режим, частота, поворот —
 # см. комментарий «Мониторы — автоматически» выше). Файла может не быть: sway
