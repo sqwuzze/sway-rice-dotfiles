@@ -36,7 +36,9 @@ window#waybar {
 #custom-sep3,
 #custom-sep-power,
 #custom-sep-media,
-#custom-sep-ws {
+#custom-sep-ws,
+#custom-sep-opencode,
+#custom-sep-opencode-right {
     color: rgba(255, 255, 255, 0.3);
     padding: 0 10px;
     font-size: 14px;
@@ -89,6 +91,10 @@ window#waybar {
 #custom-files:hover,
 #custom-opencode:hover {
     color: #ffffff;
+}
+
+#custom-opencode {
+    font-weight: 700;
 }
 
 #custom-opencode.loaded {
