@@ -7,6 +7,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- `install-mint.sh` — apt-установщик того же райза для Linux Mint / Ubuntu /
+  Debian: пакеты через apt (имена Ubuntu: `mako-notifier`, `python3-gi`,
+  `xwayland` и т.д.) с поштучным фолбэком; JetBrainsMono Nerd Font для иконок
+  waybar; bootstrap fisher + `fisher update`; автообход waybar < 0.15
+  (`scripts/waybar-legacy.sh`); blacklist nouveau при наличии NVIDIA-чипа
+  (гибридные ноутбуки); opencode официальным инсталлятором; Vesktop по
+  желанию. `install.sh` (Arch/CachyOS) не тронут. Планируется в v1.3.0
+  (MINOR — новая функциональность).
+
 ## [1.2.2] - 2026-12-23
 
 ### Fixed

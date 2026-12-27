@@ -40,6 +40,21 @@ cd ~/dotfiles && ./install.sh
 [релизов](https://github.com/sqwuzze/sway-rice-dotfiles/releases), распакуйте и
 запустите `./install.sh` в получившейся папке.
 
+**Способ 4 — Linux Mint / Ubuntu / Debian:** apt-установщик того же райза
+(`install-mint.sh`): пакеты через apt с поштучным фолбэком, JetBrainsMono
+Nerd Font для иконок waybar (в apt её нет), bootstrap fisher, обход waybar
+< 0.15 через `scripts/waybar-legacy.sh`, blacklist nouveau на гибридах с
+NVIDIA, opencode официальным инсталлятором, Vesktop — по желанию (на 4 ГБ
+лучше без Electron):
+
+```bash
+git clone https://github.com/sqwuzze/sway-rice-dotfiles ~/dotfiles
+cd ~/dotfiles && ./install-mint.sh
+```
+
+Способы 1-3 рассчитаны на Arch/CachyOS (`pacman`); на не-Arch системах —
+`install-mint.sh` (best-effort, см. дисклеймер «Прочитай перед установкой»).
+
 Что делает `install.sh`:
 
 1. ставит пакеты через `pacman` (sway, waybar, mako, wofi, foot, swaybg,
