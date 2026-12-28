@@ -76,8 +76,7 @@
         "custom/battery": {
             "exec": "$HOME/.config/waybar/battery.sh",
             "exec-if": "ls /sys/class/power_supply/BAT* >/dev/null 2>&1",
-            "interval": 10,
-            "tooltip": false
+            "interval": 10
         },
         "sway/window": {
             "max-length": 48
