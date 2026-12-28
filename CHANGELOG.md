@@ -7,6 +7,19 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
+### Added
+
+- `install-mint.sh` — apt-установщик того же райза для Linux Mint / Ubuntu /
+  Debian: пакеты через apt (имена Ubuntu: `mako-notifier`, `python3-gi`,
+  `xwayland` и т.д.) с поштучным фолбэком; JetBrainsMono Nerd Font для иконок
+  waybar; bootstrap fisher + `fisher update`; автообход waybar < 0.15
+  (`scripts/waybar-legacy.sh`); blacklist nouveau при наличии NVIDIA-чипа
+  (гибридные ноутбуки); opencode официальным инсталлятором; Vesktop по
+  желанию. `install.sh` (Arch/CachyOS) не тронут. MINOR — новая
+  функциональность.
+
 ### Changed
 
 - README: сжат и приведён к одному виду — убраны дубли (про «только
@@ -17,7 +30,7 @@
 
 ### Fixed
 
-- Батарея (`battery.sh`): иконки были emoji (🔋/), которых нет в
+- Батарея (`battery.sh`): иконки были emoji (🔋/🔌), которых нет в
   JetBrainsMono Nerd Font — на waybar они отрисовывались □. Заменены на
   глифы Nerd Font (коды проверены по cmap шрифта): батарея / с «!» (заряд
   ≤ 20%) / с молнией (заряжается) / с «?» (неизвестный статус); статус в
@@ -25,17 +38,6 @@
   bash читает в нём только четыре hex-цифры, теперь `$'\U000f0080'`.
 - waybar `config`: у `custom/battery` стоял `tooltip: false`, из-за чего
   tooltip из скрипта никогда не показывался — флаг убран.
-
-### Added
-
-- `install-mint.sh` — apt-установщик того же райза для Linux Mint / Ubuntu /
-  Debian: пакеты через apt (имена Ubuntu: `mako-notifier`, `python3-gi`,
-  `xwayland` и т.д.) с поштучным фолбэком; JetBrainsMono Nerd Font для иконок
-  waybar; bootstrap fisher + `fisher update`; автообход waybar < 0.15
-  (`scripts/waybar-legacy.sh`); blacklist nouveau при наличии NVIDIA-чипа
-  (гибридные ноутбуки); opencode официальным инсталлятором; Vesktop по
-  желанию. `install.sh` (Arch/CachyOS) не тронут. Планируется в v1.3.0
-  (MINOR — новая функциональность).
 
 ## [1.2.2] - 2026-12-23
 
